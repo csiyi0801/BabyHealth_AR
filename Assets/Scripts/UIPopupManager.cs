@@ -8,8 +8,8 @@ public class UIPopupManager : MonoBehaviour
     public TextMeshProUGUI situationDescriptionText;
 
     // 事件內容資料
-    private string[] eventTitles = { "幸運降臨", "情況加劇", "宇宙射線", "能量補充" };
-    private string[] eventDescs = { "目前玩家 加 2 分！", "選擇一張情境卡，消除目前所有步驟卡！", "全體玩家 扣 1 分！", "全體玩家 加 1 分！" };
+    private string[] eventTitles = { "情況加劇", "奇蹟", "獨樂樂不如眾樂樂", "小補償" };
+    private string[] eventDescs = { "選擇一張情境卡，消除目前所有步驟卡！", "直接畫得依張情境卡(無視條件)", "抽兩張放情境卡下", "補排至四張" };
 
     public void ShowRandomEvent()
     {
@@ -28,19 +28,21 @@ public class UIPopupManager : MonoBehaviour
 
     private void ApplyEventEffect(int eventID)
     {
-        GameFlowManager flow = FindObjectOfType<GameFlowManager>();
-        if (flow == null) return;
+        // 現在的事件是「玩家手動操作實體卡片」，
 
         switch (eventID)
         {
-            case 0: // 幸運降臨
-                flow.AddScoreToSelectedPlayer(2);
+            case 0: // 情況加劇
+                Debug.Log("事件：消除所有步驟卡");
                 break;
-            case 2: // 宇宙射線
-                flow.AddScoreToSelectedPlayer(-1);
+            case 1: // 奇蹟
+                Debug.Log("事件：無視條件獲得情境卡");
                 break;
-            case 3: // 能量補充
-                flow.AddScoreToSelectedPlayer(1);
+            case 2: // 獨樂樂不如眾樂樂
+                Debug.Log("事件：抽兩張放情境卡下");
+                break;
+            case 3: // 小補償
+                Debug.Log("事件：補排至四張");
                 break;
         }
     }
