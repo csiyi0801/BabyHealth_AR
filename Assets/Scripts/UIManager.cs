@@ -9,7 +9,7 @@ public class UIManager : MonoBehaviour
 
     [Header("Player Settings")]
     private int playerCount = 4;
-    private const int MIN_PLAYERS = 1;
+    private const int MIN_PLAYERS = 2;
     private const int MAX_PLAYERS = 4;
 
     [Header("Score UI References (Panel_Game)")]
